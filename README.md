@@ -1,8 +1,10 @@
 # design-skills
 
-5つの独自 UI デザインを、AI エージェント（Claude Code、Codex など）に別の Web アプリへ適用させるための Agent Skill です。画面を見てデザインを選び、Skill のフォルダーを対象のアプリにコピーして使います（[導入する](#導入する)）。
+7つの独自 UI デザインを、AI エージェント（Claude Code、Codex など）に別の Web アプリへ適用させるための Agent Skill です。画面を見てデザインを選び、Skill のフォルダーを対象のアプリにコピーして使います（[導入する](#導入する)）。
 
-5つとも、依頼の中で**デザインの名前を指定したときだけ**使う想定です。「ダークな UI に」「緑系の UI に」「印刷物風に」のような一般的な依頼では使いません。下の画像は、Skill を書いたときに別の業務へ当てはめた**適用見本**の画面で、実在のシステムの画面ではありません（データはすべて架空）。
+正式配布版 `v0.2.0` は5種類です。御庭と型と彩は `main` にある次版準備中の Skill です。
+
+7つとも、依頼の中で**デザインの名前を指定したときだけ**使う想定です。「ダークな UI に」「緑系の UI に」「印刷物風に」のような一般的な依頼では使いません。下の画像は、Skill を書いたときに別の業務へ当てはめた**適用見本**の画面で、実在のシステムの画面ではありません（データはすべて架空）。
 
 ## デザインを選ぶ
 
@@ -51,7 +53,25 @@
 - **呼び方の例**：「標示盤で」「L案で」
 - 見本：窓口の呼び出し（[検証記録](https://github.com/YanTKYS/design-lab/blob/main/examples/l-signage-counter-queue/VERIFICATION.md)）
 
-5つのデザインの元になった申請管理の画面（一覧・フォーム・ダッシュボード）は、design-lab の[比較サイト](https://yantkys.github.io/design-lab/)で、ほかの公開デザインシステムと並べて見比べられます。
+### 御庭（M案・次版準備中） — [m-courtyard-ui](skills/m-courtyard-ui/SKILL.md)
+
+![御庭の公用車点検台帳。朱の柱と金の細罫で囲った詳細の中央に車両名、左右に管理番号と次回点検期限](docs/images/m-courtyard-ui-preview.webp)
+
+- **特徴**：生成りの作業面を朱の柱と金の細罫で囲い、中央の主題を左右の参照情報で支える。狭い幅では主題から縦に読む。
+- **向く用途の例**：主題と番号・期限などを照合する台帳、複数の章がある入力画面。
+- **呼び方の例**：「御庭で」「M案で」
+- 見本：公用車点検台帳（[検証記録](https://github.com/YanTKYS/design-lab/blob/592481b3987f016b811e83d0a1bdc5fb48ed5bce/examples/m-courtyard-fleet-inspection/VERIFICATION.md)）
+
+### 型と彩（N案・次版準備中） — [n-stencil-ui](skills/n-stencil-ui/SKILL.md)
+
+![型と彩の市民講座の申込。藍の手順欄では現在地が黄、申込者と講座の欄は淡緑と淡橙で対角の二隅が丸い](docs/images/n-stencil-ui-preview.webp)
+
+- **特徴**：藍・黄・生成りを軸に、意味のあるまとまりに対角二隅を丸めた輪郭を使う。記録を選ぶと元の位置で詳細が開く。
+- **向く用途の例**：参加者と講座を入力する申込、一覧から一件を開いて読む画面。
+- **呼び方の例**：「型と彩で」「N案で」
+- 見本：市民講座の申込（[検証記録](https://github.com/YanTKYS/design-lab/blob/592481b3987f016b811e83d0a1bdc5fb48ed5bce/examples/n-stencil-workshop-registration/VERIFICATION.md)）
+
+7つのデザインの元になった申請管理の画面（一覧・フォーム・ダッシュボード）は、design-lab の[比較サイト](https://yantkys.github.io/design-lab/)で、ほかの公開デザインシステムと並べて見比べられます。
 
 依頼の例：
 
@@ -66,14 +86,24 @@
 ドット文字の件数と読み上げる文字の件数が同じか、強制カラーでも選択が分かるか確認してください。
 ```
 
+```text
+車両台帳の詳細を「御庭」（M案）で整えてください。車両名を中心に、既存の管理番号と点検期限を両脇に置き、
+狭い幅では車両名から読めるようにしてください。検索と選択の動作は保ってください。
+```
+
+```text
+講座の申込フォームを「型と彩」（N案）で整えてください。申込者と参加内容を章ごとにまとめ、
+既存の入力検証と確認画面への遷移を保ってください。
+```
+
 ## このリポジトリと design-lab の役割
 
 | リポジトリ | 役割 |
 | --- | --- |
 | **design-skills**（ここ） | 配布する Skill の**正本**。Skill の更新はここで行う |
-| [design-lab](https://github.com/YanTKYS/design-lab) | 13デザインの調査・比較サイト（[公開ページ](https://yantkys.github.io/design-lab/)）と、Skill を作ったときの固定の適用見本・検証記録の正本 |
+| [design-lab](https://github.com/YanTKYS/design-lab) | 15デザインの調査・比較サイト（[公開ページ](https://yantkys.github.io/design-lab/)）と、Skill を作ったときの固定の適用見本・検証記録の正本 |
 
-Skill の元になったデザインと、Skill を作ったときの見本は design-lab にあります。形式は [Agent Skills の仕様](https://agentskills.io/specification)（`SKILL.md` と任意の `references/`・`assets/`）に合わせています。
+Skill の元になったデザインと、Skill を作ったときの見本は design-lab にあります。御庭・型と彩の文化的な着想と構成は、同リポジトリの[設計資料](https://github.com/YanTKYS/design-lab/blob/77efd98d3af761dba7cfb9291c3788c0c2e6cab4/docs/shuri-bingata/three-screens/README.md)で読めます。形式は [Agent Skills の仕様](https://agentskills.io/specification)（`SKILL.md` と任意の `references/`・`assets/`）に合わせています。
 
 ## 導入する
 
@@ -141,6 +171,8 @@ Copy-Item -Path $src -Destination $dest -Recurse -Force
 | j-risograph-ui | `tokens.css` |
 | k-shoreline-ui | `tokens.css`、`k-shore.svg`（表題の等高線） |
 | l-signage-ui | `tokens.css`、`dot-digits.js`（5×7 のドット文字を描く小さな関数） |
+| m-courtyard-ui | `tokens.css`、`courtyard.svg`（瓦に着想した任意の装飾） |
+| n-stencil-ui | `tokens.css`、`flower.svg`（任意の花枝の装飾） |
 
 ### Skill を更新するとき
 
@@ -160,6 +192,7 @@ Copy-Item -Path $src -Destination $dest -Recurse -Force
 ### 版（バージョン）
 
 - 配布版は、リポジトリ全体で1つの版番号とタグ（例：`v0.2.0`）で示します。各 `SKILL.md` の `metadata.version`（例：`"0.2.0"`）は、そのタグの版と同じです。フォルダーだけをコピーした後も、コピー先の `SKILL.md` で、どの版から取ったかが分かります。
+- 次版準備中の御庭・型と彩は `metadata.version` が `"0.3.0-dev"` です。開発版をコピーする場合は、元のコミットも控えてください。
 - 決まった版を取るときは、[Releases](https://github.com/YanTKYS/design-skills/releases) から入手するか、タグを指定して clone します（`v0.2.0` は使う版に読み替え）。
 
 ```bash
@@ -174,7 +207,7 @@ git clone --branch v0.2.0 https://github.com/YanTKYS/design-skills.git
 ### 確かめたこと
 
 - **Agent Skills の形式**（[scripts/validate-skills.py](scripts/validate-skills.py)。プルリクエストと `main` への push のたびに GitHub Actions で実行）：`skills/` にある Skill をフォルダーごと一時フォルダーへ1つずつコピーし、`SKILL.md` の frontmatter が実際の YAML パーサー（PyYAML）で読めること、`name` とフォルダー名の一致・`name` の文字種・`description` の長さなどの仕様上の制約、`references/`・`assets/` への相対リンクと本文で挙げたアセットが Skill のフォルダーの中に実在すること、フォルダーの中の `LICENSE` がリポジトリ直下の `LICENSE` と同じ内容で、frontmatter の `license` が `MIT` であること。あわせて、この README の「デザインを選ぶ」に載せた Skill と `skills/` のフォルダーが過不足なく一致すること（フォルダーだけ追加して掲載を忘れた場合、掲載したままフォルダーを消した場合はエラー）。手元では `pip install -r scripts/requirements.txt` のあと `python scripts/validate-skills.py` で同じ検査ができます（`scripts/` と `.github/` は検査用で、Skill のフォルダーにはコピーしません）。
-- **独立したセッションでの適用（5つとも）**：Skill を書いたのとは別のセッションが、Skill をデザインの資料として適用した例です（どれもマージ済み）。どれも依頼の中で Skill を渡して（名指しして）読ませたもので、エージェントが Skill を自動で見つけて選ぶかの検証ではありません。どの画面・エージェント・ブラウザでも同じように適用できることを保証するものでもありません。
+- **独立したセッションでの適用（正式配布版の5つ）**：Skill を書いたのとは別のセッションが、Skill をデザインの資料として適用した例です（どれもマージ済み）。どれも依頼の中で Skill を渡して（名指しして）読ませたもので、エージェントが Skill を自動で見つけて選ぶかの検証ではありません。どの画面・エージェント・ブラウザでも同じように適用できることを保証するものでもありません。
 
   | Skill | 適用先 | エージェント | 適用の形 |
   | --- | --- | --- | --- |
@@ -185,7 +218,7 @@ git clone --branch v0.2.0 https://github.com/YanTKYS/design-skills.git
   | l-signage-ui | [clock PR #35](https://github.com/YanTKYS/clock/pull/35) | Mistral Vibe Code（v0.1.0） | 標準のテーマを残し、選べる追加のテーマ |
 
   採用した部品・使わなかった部品とその理由は、それぞれの PR に書いてあります。
-- **Skill を書いた本人による適用見本（5つとも）**：Skill を書いた同じ作業の中で、比較サイトにない別の業務に当てはめた見本です。作り手が原本の実装を知っているため、**独立した適用の評価ではありません**。見本と検証記録は design-lab にあります。
+- **Skill を書いた本人による適用見本（7つ）**：Skill を書いた同じ作業の中で、比較サイトにない別の業務に当てはめた見本です。作り手が原本の実装を知っているため、**独立した適用の評価ではありません**。見本と検証記録は design-lab にあります。
 
 | Skill | 見本（design-lab） | 検証記録 |
 | --- | --- | --- |
@@ -194,10 +227,13 @@ git clone --branch v0.2.0 https://github.com/YanTKYS/design-skills.git
 | j-risograph-ui | 備品の貸出台帳 | [VERIFICATION.md](https://github.com/YanTKYS/design-lab/blob/main/examples/j-risograph-equipment-lending/VERIFICATION.md) |
 | k-shoreline-ui | 照会の進捗 | [VERIFICATION.md](https://github.com/YanTKYS/design-lab/blob/main/examples/k-shoreline-inquiry-tracker/VERIFICATION.md) |
 | l-signage-ui | 窓口の呼び出し | [VERIFICATION.md](https://github.com/YanTKYS/design-lab/blob/main/examples/l-signage-counter-queue/VERIFICATION.md) |
+| m-courtyard-ui | 公用車点検台帳 | [VERIFICATION.md](https://github.com/YanTKYS/design-lab/blob/592481b3987f016b811e83d0a1bdc5fb48ed5bce/examples/m-courtyard-fleet-inspection/VERIFICATION.md) |
+| n-stencil-ui | 市民講座の申込 | [VERIFICATION.md](https://github.com/YanTKYS/design-lab/blob/592481b3987f016b811e83d0a1bdc5fb48ed5bce/examples/n-stencil-workshop-registration/VERIFICATION.md) |
 
 ### まだ確かめていないこと
 
-- 独立した適用は、5つとも1〜2件ずつで、Codex と Mistral Vibe Code の2つのエージェントによるものです。ほかのエージェント・ほかの種類の画面での再現性は確かめていません。`j-risograph-ui` は試験用のファイル1つへの適用だけで、実用のアプリ全体への適用はしていません。
+- 御庭・型と彩は、作者の適用見本のみです。別のセッションに Skill だけを渡して適用した評価は未実施です。
+- 正式配布版5つの独立した適用は、各1〜2件で、Codex と Mistral Vibe Code の2つのエージェントによるものです。ほかのエージェント・ほかの種類の画面での再現性は確かめていません。`j-risograph-ui` は試験用のファイル1つへの適用だけで、実用のアプリ全体への適用はしていません。
 - Claude Code・Codex で、セッションの開始時に Skill が自動で認識され、依頼に応じて選ばれること。
 - スクリーンリーダー、実機の IME、Chromium 以外のブラウザ、実際の OS の強制カラーなど、実機での確認。
 
@@ -209,14 +245,14 @@ git clone --branch v0.2.0 https://github.com/YanTKYS/design-skills.git
 
 ## 注意
 
-- 5つはいずれも design-lab で作った**独自のデザイン**（名称は仮称）です。公式のデザインシステム、伝統工芸・実在の印刷物・地図・表示器の再現ではありません。
+- 7つはいずれも design-lab で作った**独自のデザイン**（名称は仮称）です。公式のデザインシステム、伝統工芸・実在の印刷物・地図・表示器の再現ではありません。
 - Skill に入っているのは、色・書体・罫のトークンと規則、最小の例、小さな自作の素材だけです。design-lab の比較サイトの CSS・HTML・JavaScript は含まず、対象アプリの仕組みに合わせて書く前提です。
-- 模様・等高線・ドット文字の字形は、第三者の素材を含まない自作のものです。
+- 模様・等高線・ドット文字の字形・瓦・花枝は、第三者の素材を含まない自作のものです。
 - README の画像（`docs/images/`）は、design-lab の適用見本の画面写真を切り取って縮小したものです。
 
 ## ライセンス
 
-- このリポジトリのファイル（5つの Skill、その中の自作のアセット、README などの文書と画像、検査用のスクリプト）は [MIT License](LICENSE) です。
+- このリポジトリのファイル（7つの Skill、その中の自作のアセット、README などの文書と画像、検査用のスクリプト）は [MIT License](LICENSE) です。
 - 商用での利用、改変、複製、再配布、販売（改変したものを含む）ができます。その際は、著作権表示と許諾文（`LICENSE` の全文）を残してください。無保証です。
 - 各 Skill のフォルダーにも同じ `LICENSE` を入れてあります。上の「導入する」のとおりフォルダーごとコピーすれば、許諾文も一緒に入ります。`SKILL.md` の frontmatter にも `license: MIT` と書いてあります。
 - 元の Skill（正本）は [YanTKYS/design-skills](https://github.com/YanTKYS/design-skills) です。更新はここで行います。
