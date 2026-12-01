@@ -77,6 +77,8 @@ body { margin: 0; background: var(--jr-paper); color: var(--jr-ink); font: var(-
 
 ## 3. 点線罫の表、選んだ行、直後の詳細
 
+詳細行を DOM に残す場合は、開閉ボタンの `aria-expanded` と行の `hidden` を合わせ、閉じたら開閉ボタンへフォーカスを戻す。詳細行を取り除く実装でも同じ操作順にする。
+
 ```html
 <table class="jr-table"><caption class="visually-hidden">備品の一覧（12点中12点）。列見出しのボタンで並べ替えできます。</caption>
   <thead><tr>
@@ -182,7 +184,9 @@ function renderSortHeads(table, key, dir) {
 .jr-btn--ghost { background: transparent; color: var(--jr-ink); box-shadow: none; }
 .jr-link { padding: 0; background: none; border: 0; color: var(--jr-ink); font: inherit; font-weight: var(--jr-weight-strong); text-decoration: underline wavy var(--jr-pink); text-underline-offset: 5px; cursor: pointer; }
 /* フォーカス：選択の塗り・ピンクの影とは別の形。プログラムで移したフォーカス（tabindex="-1"）にも */
-:focus-visible, [tabindex="-1"]:focus { outline: var(--jr-focus-ring); outline-offset: var(--jr-focus-offset); box-shadow: var(--jr-focus-halo); }
+/* .jr-theme は適用先のテーマルート。単独の画面では html に付け、追加テーマでは有効な範囲だけに付ける。 */
+:where(.jr-theme) :focus-visible,
+:where(.jr-theme) [tabindex="-1"]:focus { outline: var(--jr-focus-ring); outline-offset: var(--jr-focus-offset); box-shadow: var(--jr-focus-halo); }
 /* エラー：版を増やさず、青の反転札と二重罫。ピンクは使わない */
 .jr-errors { margin: 20px 0; padding: 14px 18px; background: var(--jr-field); border: var(--jr-double); }
 .jr-errors h2 { display: flex; align-items: center; gap: 10px; margin: 0; font-size: 18px; font-weight: var(--jr-weight-strong); }
@@ -242,7 +246,7 @@ function renderSortHeads(table, key, dir) {
   .jr-act { grid-column: 2; grid-row: 1; }
   .jr-row.is-open { box-shadow: inset 6px 0 0 var(--jr-blue); padding-left: 16px; background: var(--jr-dot-soft) 0 0 / 6px 6px; }
   .jr-row.is-open td, .jr-row.is-open td:first-child { background: none; box-shadow: none; padding-left: 0; }
-  .jr-detail-row { display: block; }
+  .jr-detail-row:not([hidden]) { display: block; }
   .jr-detail { grid-template-columns: 1fr; gap: 8px; padding: 14px; }
   .jr-section, .jr-fields { grid-template-columns: 1fr; }
   .jr-btn { width: 100%; justify-content: space-between; }

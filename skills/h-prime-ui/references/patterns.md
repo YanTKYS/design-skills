@@ -160,7 +160,9 @@ body { margin: 0; background: var(--hp-ground); color: var(--hp-ink); font: var(
 /* 選択：葡萄色の塗り＋白い文字＋太字（＋✓）。フォーカス：外枠＋淡い外光（形が違う） */
 .hp-choice input:checked + span { background: var(--hp-grape); color: #fff; font-weight: 700; }
 .hp-choice input:checked + span::before { content: '✓ '; }
-:focus-visible, [tabindex="-1"]:focus { outline: var(--hp-focus-ring); outline-offset: var(--hp-focus-offset); box-shadow: var(--hp-focus-halo); }
+/* .hp-theme は適用先のテーマルート。単独の画面では html に付け、追加テーマでは有効な範囲だけに付ける。 */
+:where(.hp-theme) :focus-visible,
+:where(.hp-theme) [tabindex="-1"]:focus { outline: var(--hp-focus-ring); outline-offset: var(--hp-focus-offset); box-shadow: var(--hp-focus-halo); }
 .hp-choice input:focus-visible + span { outline: var(--hp-focus-ring); outline-offset: 2px; } /* 見えない input の代わりに見た目の側へ */
 
 /* エラー */
