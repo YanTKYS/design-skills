@@ -6,7 +6,7 @@ license: MIT
 compatibility: Plain HTML/CSS, optionally JavaScript for existing interactions. Offline, with no external services or fonts.
 metadata:
   source: "YanTKYS/design-lab m-courtyard (14th comparison design, M案)"
-  version: "0.3.0-dev"
+  version: "0.3.0"
 ---
 
 # 御庭（M案）UI を適用する

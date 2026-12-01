@@ -2,7 +2,7 @@
 
 7つの独自 UI デザインを、AI エージェント（Claude Code、Codex など）に別の Web アプリへ適用させるための Agent Skill です。画面を見てデザインを選び、Skill のフォルダーを対象のアプリにコピーして使います（[導入する](#導入する)）。
 
-正式配布版 `v0.2.0` は5種類です。御庭と型と彩は `main` にある次版準備中の Skill です。
+正式配布版 `v0.3.0` には、以下の7種類の Skill が含まれます。
 
 7つとも、依頼の中で**デザインの名前を指定したときだけ**使う想定です。「ダークな UI に」「緑系の UI に」「印刷物風に」のような一般的な依頼では使いません。下の画像は、Skill を書いたときに別の業務へ当てはめた**適用見本**の画面で、実在のシステムの画面ではありません（データはすべて架空）。
 
@@ -53,7 +53,7 @@
 - **呼び方の例**：「標示盤で」「L案で」
 - 見本：窓口の呼び出し（[検証記録](https://github.com/YanTKYS/design-lab/blob/main/examples/l-signage-counter-queue/VERIFICATION.md)）
 
-### 御庭（M案・次版準備中） — [m-courtyard-ui](skills/m-courtyard-ui/SKILL.md)
+### 御庭（M案） — [m-courtyard-ui](skills/m-courtyard-ui/SKILL.md)
 
 ![御庭の公用車点検台帳。朱の柱と金の細罫で囲った詳細の中央に車両名、左右に管理番号と次回点検期限](docs/images/m-courtyard-ui-preview.webp)
 
@@ -62,7 +62,7 @@
 - **呼び方の例**：「御庭で」「M案で」
 - 見本：公用車点検台帳（[検証記録](https://github.com/YanTKYS/design-lab/blob/592481b3987f016b811e83d0a1bdc5fb48ed5bce/examples/m-courtyard-fleet-inspection/VERIFICATION.md)）
 
-### 型と彩（N案・次版準備中） — [n-stencil-ui](skills/n-stencil-ui/SKILL.md)
+### 型と彩（N案） — [n-stencil-ui](skills/n-stencil-ui/SKILL.md)
 
 ![型と彩の市民講座の申込。藍の手順欄では現在地が黄、申込者と講座の欄は淡緑と淡橙で対角の二隅が丸い](docs/images/n-stencil-ui-preview.webp)
 
@@ -192,12 +192,12 @@ Copy-Item -Path $src -Destination $dest -Recurse -Force
 
 ### 版（バージョン）
 
-- 配布版は、リポジトリ全体で1つの版番号とタグ（例：`v0.2.0`）で示します。各 `SKILL.md` の `metadata.version`（例：`"0.2.0"`）は、そのタグの版と同じです。フォルダーだけをコピーした後も、コピー先の `SKILL.md` で、どの版から取ったかが分かります。
-- 次版準備中の御庭・型と彩は `metadata.version` が `"0.3.0-dev"` です。開発版をコピーする場合は、元のコミットも控えてください。
-- 決まった版を取るときは、[Releases](https://github.com/YanTKYS/design-skills/releases) から入手するか、タグを指定して clone します（`v0.2.0` は使う版に読み替え）。
+- 配布版は、リポジトリ全体で1つの版番号とタグ（例：`v0.3.0`）で示します。各 `SKILL.md` の `metadata.version`（例：`"0.3.0"`）は、そのタグの版と同じです。フォルダーだけをコピーした後も、コピー先の `SKILL.md` で、どの版から取ったかが分かります。
+- 配布タグ以外からコピーする場合は、元のコミットも控えてください。
+- 決まった版を取るときは、[Releases](https://github.com/YanTKYS/design-skills/releases) から入手するか、タグを指定して clone します（`v0.3.0` は使う版に読み替え）。
 
 ```bash
-git clone --branch v0.2.0 https://github.com/YanTKYS/design-skills.git
+git clone --branch v0.3.0 https://github.com/YanTKYS/design-skills.git
 ```
 
 - 版番号は、取った配布版の目安です。コピー先で変えた内容が配布版と同じであることや、新しい版が出たことの通知までは保証しません。
