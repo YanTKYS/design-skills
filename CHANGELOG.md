@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-01
+
 ### Fixed
 
 - 二色刷り・汀線・標示盤の表で、閉じた詳細行を掲載例の CSS が再表示する問題を修正。
@@ -52,7 +54,8 @@
 
 - UI の例の不具合：表示の重なり（汀線の右の列）、コントラスト（折本の「詳細を閉じる」、標示盤の並べ替えの矢印）、入力欄（必須の `required`、糸の交点の幅とテーマの範囲）、汀線のグラフ（0期間・1期間）。
 
-[Unreleased]: https://github.com/YanTKYS/design-skills/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/YanTKYS/design-skills/compare/v0.3.1...HEAD
+[0.3.1]: https://github.com/YanTKYS/design-skills/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/YanTKYS/design-skills/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/YanTKYS/design-skills/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/YanTKYS/design-skills/releases/tag/v0.1.0
