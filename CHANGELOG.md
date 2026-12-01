@@ -4,6 +4,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- 御庭（`m-courtyard-ui`）と型と彩（`n-stencil-ui`）の開発版。各 Skill に適用手順・デザイン規則・最小パターン・トークン・任意の自作 SVG・MIT 許諾文を同梱。公用車点検台帳と市民講座の申込の固定見本は design-lab に追加。[Issue #27](https://github.com/YanTKYS/design-skills/issues/27)
+
 ## [0.2.0] - 2026-11-25
 
 ### Added
