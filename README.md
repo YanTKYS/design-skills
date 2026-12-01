@@ -185,6 +185,7 @@ Copy-Item -Path $src -Destination $dest -Recurse -Force
 既存のアプリに適用するときの進め方です（各 `SKILL.md` の手順にも短く書いてあります）。
 
 - 依頼がない限り、**現行のデザインを標準のまま残し**、Skill を選べる追加のテーマとして試します（明示的に置き換えを頼む場合や、新しいアプリは別）。依頼していないテーマの切替機能は、エージェントに勝手に作らせません。
+- 独立適用の検証を明示的に頼んだ場合は、検証用ブランチでデザインを置き換え、PR で現行画面と比較できます。正式採用はレビュー後に判断します。比較のために切替 UI や画面の恒久的な複製を作る必要はありません。
 - テーマの切替を頼む場合は、標準を初期値にし、選んだテーマの保存、既存の明暗の配色モード、データ・主要操作・URL を保ち、テーマの CSS の範囲を分けるよう伝えます。
 - Skill のコードや素材を取り込んだら、MIT の著作権表示と許諾文の全文を、アプリの配布物にも残します（1つの HTML ならコメント、静的サイトなら配布するファイルなど）。アプリ全体のライセンスは変えません。
 - Skill の部品をすべて入れることより、アプリの目的・読みやすさ・操作のしやすさを優先します。既存の機能にない部品は足さず、使わなかった部品とその理由を報告してもらいます。
@@ -207,17 +208,20 @@ git clone --branch v0.2.0 https://github.com/YanTKYS/design-skills.git
 ### 確かめたこと
 
 - **Agent Skills の形式**（[scripts/validate-skills.py](scripts/validate-skills.py)。プルリクエストと `main` への push のたびに GitHub Actions で実行）：`skills/` にある Skill をフォルダーごと一時フォルダーへ1つずつコピーし、`SKILL.md` の frontmatter が実際の YAML パーサー（PyYAML）で読めること、`name` とフォルダー名の一致・`name` の文字種・`description` の長さなどの仕様上の制約、`references/`・`assets/` への相対リンクと本文で挙げたアセットが Skill のフォルダーの中に実在すること、フォルダーの中の `LICENSE` がリポジトリ直下の `LICENSE` と同じ内容で、frontmatter の `license` が `MIT` であること。あわせて、この README の「デザインを選ぶ」に載せた Skill と `skills/` のフォルダーが過不足なく一致すること（フォルダーだけ追加して掲載を忘れた場合、掲載したままフォルダーを消した場合はエラー）。手元では `pip install -r scripts/requirements.txt` のあと `python scripts/validate-skills.py` で同じ検査ができます（`scripts/` と `.github/` は検査用で、Skill のフォルダーにはコピーしません）。
-- **独立したセッションでの適用（正式配布版の5つ）**：Skill を書いたのとは別のセッションが、Skill をデザインの資料として適用した例です（どれもマージ済み）。どれも依頼の中で Skill を渡して（名指しして）読ませたもので、エージェントが Skill を自動で見つけて選ぶかの検証ではありません。どの画面・エージェント・ブラウザでも同じように適用できることを保証するものでもありません。
+- **独立したセッションでの適用（7種類）**：各 Skill を作成したセッションとは別のセッションで、対象の Skill を明示して適用しました。下表の PR はすべてマージ済みです。
 
-  | Skill | 適用先 | エージェント | 適用の形 |
-  | --- | --- | --- | --- |
-  | okinawa-thread-ui | [markdown-library PR #11](https://github.com/YanTKYS/markdown-library/pull/11)、[okinawa-watch PR #12](https://github.com/YanTKYS/okinawa-watch/pull/12) | Codex | アプリの見た目に適用 |
-  | j-risograph-ui | [kanban PR #18](https://github.com/YanTKYS/kanban/pull/18) | Mistral Vibe Code | **試験用のファイル**（`iKanbanPilot.html`）の追加のテーマ。実用版のアプリ全体ではない |
-  | h-prime-ui | [since PR #9](https://github.com/YanTKYS/since/pull/9) | Mistral Vibe Code（v0.1.0） | 標準のテーマを残し、選べる追加のテーマ |
-  | k-shoreline-ui | [devlog PR #32](https://github.com/YanTKYS/devlog/pull/32) | Mistral Vibe Code（v0.1.0） | 標準のテーマを残し、選べる追加のテーマ |
-  | l-signage-ui | [clock PR #35](https://github.com/YanTKYS/clock/pull/35) | Mistral Vibe Code（v0.1.0） | 標準のテーマを残し、選べる追加のテーマ |
+  | Skill | 適用先 | エージェント | 検証した Skill の版 | 適用の形 |
+  | --- | --- | --- | --- | --- |
+  | okinawa-thread-ui | [markdown-library PR #11](https://github.com/YanTKYS/markdown-library/pull/11)、[okinawa-watch PR #12](https://github.com/YanTKYS/okinawa-watch/pull/12) | Codex | `0.1`（design-lab 版） | 文書ライブラリとニュース一覧の外観に適用 |
+  | j-risograph-ui | [kanban PR #18](https://github.com/YanTKYS/kanban/pull/18) | Mistral Vibe Code | `0.1`（当時の main） | 試験用の `iKanbanPilot.html` にテーマを追加 |
+  | h-prime-ui | [since PR #9](https://github.com/YanTKYS/since/pull/9) | Mistral Vibe Code | `0.1.0` | 標準のテーマを残し、選べるテーマを追加 |
+  | k-shoreline-ui | [devlog PR #32](https://github.com/YanTKYS/devlog/pull/32) | Mistral Vibe Code | `0.1.0` | 標準のテーマを残し、選べるテーマを追加 |
+  | l-signage-ui | [clock PR #35](https://github.com/YanTKYS/clock/pull/35) | Mistral Vibe Code | `0.1.0` | 標準のテーマを残し、選べるテーマを追加 |
+  | m-courtyard-ui | [okinawa-dx-report PR #5](https://github.com/YanTKYS/okinawa-dx-report/pull/5) | Claude Code | `0.3.0-dev` | 同梱 Skill を参照し、検証用ブランチで調査レポートのデザインを置換 |
+  | n-stencil-ui | [proxypac PR #11](https://github.com/YanTKYS/proxypac/pull/11) | Claude Code | `0.3.0-dev` | 同梱 Skill を参照し、検証用ブランチで設定・テスト画面のデザインを置換 |
 
-  採用した部品・使わなかった部品とその理由は、それぞれの PR に書いてあります。
+  御庭・型と彩の合格は、指針補足前の [`81b96d1`](https://github.com/YanTKYS/design-skills/commit/81b96d10a81c757ddef49870909092174295ec87) を対象に、各 PR の Chromium での操作確認の報告と、差分・保存画像のレビューに基づいています。
+
 - **Skill を書いた本人による適用見本（7つ）**：Skill を書いた同じ作業の中で、比較サイトにない別の業務に当てはめた見本です。作り手が原本の実装を知っているため、**独立した適用の評価ではありません**。見本と検証記録は design-lab にあります。
 
 | Skill | 見本（design-lab） | 検証記録 |
@@ -232,8 +236,7 @@ git clone --branch v0.2.0 https://github.com/YanTKYS/design-skills.git
 
 ### まだ確かめていないこと
 
-- 御庭・型と彩は、作者の適用見本のみです。別のセッションに Skill だけを渡して適用した評価は未実施です。
-- 正式配布版5つの独立した適用は、各1〜2件で、Codex と Mistral Vibe Code の2つのエージェントによるものです。ほかのエージェント・ほかの種類の画面での再現性は確かめていません。`j-risograph-ui` は試験用のファイル1つへの適用だけで、実用のアプリ全体への適用はしていません。
+- 独立適用は各 Skill につき1〜2件です。表に挙げた画面・エージェント以外での再現性は未確認です。二色刷りの検証範囲は試験用ファイル1つです。
 - Claude Code・Codex で、セッションの開始時に Skill が自動で認識され、依頼に応じて選ばれること。
 - スクリーンリーダー、実機の IME、Chromium 以外のブラウザ、実際の OS の強制カラーなど、実機での確認。
 
