@@ -110,6 +110,8 @@ function renderStates(counts, selected) {
 
 ## 4. 台帳の表、選んだ行、直後の詳細
 
+詳細行を DOM に残す場合は、開閉ボタンの `aria-expanded` と行の `hidden` を合わせ、閉じたら開閉ボタンへフォーカスを戻す。詳細行を取り除く実装でも同じ操作順にする。
+
 ```html
 <table class="ls-table">
   <thead><tr>
@@ -223,7 +225,9 @@ function renderSortHeads(table, key, dir) {
 .ls-btn--ghost { min-height: 44px; background: transparent; color: var(--ls-text); border: 1.5px solid var(--ls-muted); }
 .ls-link { padding: 0; background: none; border: 0; color: var(--ls-text); font: inherit; font-weight: 700; text-decoration: underline; text-decoration-color: var(--ls-amber); text-underline-offset: 3px; cursor: pointer; }
 /* フォーカス：生成りの外枠。琥珀の面の上では濃い色に */
-:focus-visible, [tabindex="-1"]:focus { outline: var(--ls-focus-ring); outline-offset: var(--ls-focus-offset); }
+/* .ls-theme は適用先のテーマルート。単独の画面では html に付け、追加テーマでは有効な範囲だけに付ける。 */
+:where(.ls-theme) :focus-visible,
+:where(.ls-theme) [tabindex="-1"]:focus { outline: var(--ls-focus-ring); outline-offset: var(--ls-focus-offset); }
 .ls-btn--primary:focus-visible { outline-color: var(--ls-focus); outline-offset: 3px; }   /* 琥珀のボタンの外側（暗い地の上）に出す */
 /* エラー：「エラー」の文字と理由、欄の枠と左の赤い帯。チェックボックスの赤い印は影にして、フォーカスの外枠と重ねない */
 .ls-fcell.is-invalid { box-shadow: inset 4px 0 0 var(--ls-error); }
@@ -289,7 +293,7 @@ function ticks(n, max) {
   .ls-table td { padding: 0; border: 0; }
   .ls-row.is-open { background: var(--ls-amber); color: var(--ls-ink); font-weight: 700; border-bottom: 0; }
   .ls-row.is-open td { background: none; }
-  .ls-detail-row { display: block; }
+  .ls-detail-row:not([hidden]) { display: block; }
 }
 @media (max-width: 639px) {
   /* フォームは1列。手順の罫は左端に通したまま、章名を欄の上に置く */

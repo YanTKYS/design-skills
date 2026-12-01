@@ -139,12 +139,14 @@
   .ot-body { padding-left: calc(16px + 20px); }
   .ot-body::before { left: 16px; width: 8px; background: repeating-linear-gradient(to bottom, var(--ot-thread) 0 1px, transparent 1px 7px), var(--ot-rail); }
   .ot-kpi { grid-template-columns: 1fr auto; }
-  /* 表は行ごとのラベル付きの塊に */
-  .ot-ledger thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .ot-ledger tr, .ot-ledger td { display: block; }
-  .ot-ledger td[data-label]::before { content: attr(data-label); display: block; color: var(--ot-muted); font-size: .85em; }
+  /* 操作のない見出しの表だけ、行ごとのラベル付きの塊にする */
+  .ot-ledger--static-head thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .ot-ledger--static-head tr, .ot-ledger--static-head td { display: block; }
+  .ot-ledger--static-head td[data-label]::before { content: attr(data-label); display: block; color: var(--ot-muted); font-size: .85em; }
 }
 ```
+
+見出しが静的な表には `<table class="ot-ledger ot-ledger--static-head">` を使う。ソートボタンなどがある表は `<table class="ot-ledger">` のまま、見出しと操作を表示する。幅が足りなければ表の親要素に `max-width: 100%; overflow-x: auto` を指定する。既存の狭幅用のソート見出しがある場合はそのまま使い、同じ操作を複製しない。
 
 `display: block` にした表は、支援技術によっては表として読まれなくなる。必要なら `role` を補う（対象アプリの方針に合わせる）。
 

@@ -64,6 +64,8 @@ body { margin: 0; background: var(--k-ground); color: var(--k-ink); font: var(--
 
 ## 3. 表、選んだ行、行の直後の詳細（広い幅では右の列に見せる）
 
+詳細行を DOM に残す場合は、開閉ボタンの `aria-expanded` と行の `hidden` を合わせ、閉じたら開閉ボタンへフォーカスを戻す。詳細行を取り除く実装でも同じ操作順にする。
+
 ```html
 <div class="k-work has-rows">                       <!-- 表と右の列をまとめる（position: relative） -->
   <table class="k-table">
@@ -125,7 +127,7 @@ body { margin: 0; background: var(--k-ground); color: var(--k-ink); font: var(--
 @media (min-width: 1000px) {
   .k-work { position: relative; }
   .k-work.has-rows { padding-right: var(--k-detail-width); min-height: 260px; } /* 一覧が短くても、右の列に詳細を読める高さを取る */
-  .k-work :is(.k-detail-row, .k-detail-slot) { position: absolute; top: 0; right: 0; bottom: 0; display: block; width: var(--k-detail-width); }
+  .k-work :is(.k-detail-row, .k-detail-slot):not([hidden]) { position: absolute; top: 0; right: 0; bottom: 0; display: block; width: var(--k-detail-width); }
   .k-detail-row td { display: block; height: 100%; padding: 0 0 0 12px; border: 0; background: none; box-shadow: none; }
   /* 詳細は画面の上に留め、高さを超える分は詳細の中でスクロール（「詳細を閉じる」はいつも見える） */
   /* 右の列は .k-work の高さの中に収める（absolute の列は親の高さに入らないので、はみ出すと後に続くボタンを覆い、押せなくなる） */
@@ -196,7 +198,9 @@ function renderSortHeads(table, key, dir) {
 .k-btn { display: inline-flex; align-items: center; gap: 16px; min-height: 44px; padding: 8px 28px; background: var(--k-green); color: var(--k-on-green); border: 1.5px solid var(--k-green); border-radius: 2px; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
 .k-btn--ghost { background: transparent; color: var(--k-green); }
 .k-link { padding: 0; background: none; border: 0; color: var(--k-green); font: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-:focus-visible, [tabindex="-1"]:focus { outline: var(--k-focus-ring); outline-offset: var(--k-focus-offset); box-shadow: var(--k-focus-halo); }
+/* .k-theme は適用先のテーマルート。単独の画面では html に付け、追加テーマでは有効な範囲だけに付ける。 */
+:where(.k-theme) :focus-visible,
+:where(.k-theme) [tabindex="-1"]:focus { outline: var(--k-focus-ring); outline-offset: var(--k-focus-offset); box-shadow: var(--k-focus-halo); }
 .k-errors { margin-bottom: 14px; padding: 14px 18px; background: var(--k-field); border: 1px solid #e3c4b8; border-left: 5px solid var(--k-error); border-radius: 0 12px 12px 0; }
 .k-errors h2 { margin: 0; font-family: var(--k-mincho); font-size: 19px; color: var(--k-error); }
 .k-error { margin: 4px 0 0; color: var(--k-error); font-size: 14px; font-weight: 700; } /* 「エラー：理由と直し方」 */
@@ -297,7 +301,7 @@ function chartPaths(counts) {
   .k-act { grid-column: 2; grid-row: 1; }
   .k-row.is-open { background: var(--k-land); box-shadow: inset 4px 0 0 var(--k-green); border-bottom: 0; }
   .k-row.is-open td, .k-row.is-open td:first-child { background: none; box-shadow: none; }
-  .k-detail-row { display: block; }
+  .k-detail-row:not([hidden]) { display: block; }
   .k-detail { grid-template-columns: 1fr; }
   .k-shore { display: none; }
   .k-detail__in { padding: 14px 16px; border-radius: 0 0 0 28px; }   /* 曲線の代わりに角の丸み */
@@ -358,13 +362,13 @@ function chartPaths(counts) {
 .k-group__body { display: grid; gap: 8px; padding: 12px 16px 16px; }
 .k-card { background: var(--k-field); border: 1px solid var(--k-row); padding: 12px 14px; }
 /* 既存のタブ・二択：部品と aria-* はそのまま、選んだ側を陸の面＋濃い緑の下線＋太字で */
-:is([role="tab"][aria-selected="true"], button[aria-pressed="true"]) { background: var(--k-land); font-weight: 700; box-shadow: inset 0 -3px 0 var(--k-green); }
+:where(.k-theme) :is([role="tab"][aria-selected="true"], button[aria-pressed="true"]) { background: var(--k-land); font-weight: 700; box-shadow: inset 0 -3px 0 var(--k-green); }
 @media (max-width: 759px) {
   /* 狭い幅では曲線を省く。曲線のための余白・枠・角の丸みも一緒に外す */
   .k-group__head { width: auto; padding-right: 16px; border-width: 0; border-radius: 0; }
 }
 @media (forced-colors: active) {
-  :is([role="tab"][aria-selected="true"], button[aria-pressed="true"]) { border-bottom: 3px solid Highlight; }   /* 面と影が消えても選んだ側が分かる */
+  :where(.k-theme) :is([role="tab"][aria-selected="true"], button[aria-pressed="true"]) { border-bottom: 3px solid Highlight; }   /* 面と影が消えても選んだ側が分かる */
 }
 ```
 
