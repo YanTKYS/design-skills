@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<!--
+  README の表紙（docs/images/readme/cover.webp）の元データ。
+  色は各 Skill の assets/tokens.css、模様は各 Skill の assets/ にある自作の素材（MIT）だけを使う。
+  書き出し：Chromium で 1280×600 を2倍で撮影し、WebP に変換。書体は Noto Serif JP・Noto Sans JP・IBM Plex Mono（いずれも SIL OFL 1.1）を
+  ローカルに入れて使った。書体がない環境で開くと、端末の書体に置き換わる。
+  見本の画面写真は使わない（表紙は図案の抽象で、実装された画面ではない）。
+-->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>design-skills cover</title>
+<style>
+  :root {
+    --paper: #f2efe7; --ink: #25221d; --muted: #5f594e; --rule: #cdc5b5;
+    --serif: "Noto Serif JP", "Yu Mincho", serif;
+    --sans: "Noto Sans JP", "Yu Gothic", sans-serif;
+    --mono: "IBM Plex Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1280px; height: 600px; background: var(--paper); color: var(--ink); }
+  body { position: relative; overflow: hidden; font-family: var(--sans); }
+  .frame { position: absolute; inset: 20px; border: 1px solid var(--rule); }
+  .frame::after { content: ""; position: absolute; inset: 4px; border: 1px solid var(--rule); opacity: .55; }
+
+  .title { position: absolute; left: 64px; top: 64px; width: 330px; bottom: 64px; display: flex; flex-direction: column; }
+  .kicker { font: 500 11px/1.4 var(--mono); letter-spacing: .16em; color: var(--muted); }
+  h1 { font: 500 52px/1.05 var(--serif); letter-spacing: -.01em; margin-top: 22px; }
+  .ja { font: 500 23px/1.5 var(--serif); margin-top: 20px; letter-spacing: .02em; white-space: nowrap; }
+  .lead { font: 400 14px/1.9 var(--sans); color: var(--muted); margin-top: 18px; }
+  .meta { margin-top: auto; border-top: 1px solid var(--rule); padding-top: 14px; font: 500 11.5px/1.6 var(--mono); color: var(--muted); letter-spacing: .06em; display: flex; justify-content: space-between; }
+
+  .book { position: absolute; left: 432px; right: 56px; top: 56px; bottom: 56px; display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; }
+  .card { display: flex; flex-direction: column; background: #fbf9f4; box-shadow: 0 1px 0 rgba(0,0,0,.08), 0 6px 14px -8px rgba(60,50,30,.35); }
+  .sw { position: relative; flex: 1; overflow: hidden; }
+  .label { height: 92px; padding: 10px 9px 0; border-top: 1px solid #e3ddd0; }
+  .no { font: 500 10px/1 var(--mono); color: #8a8274; letter-spacing: .08em; }
+  .nm { font: 500 18px/1.2 var(--serif); margin-top: 9px; white-space: nowrap; }
+  .id { font: 400 8.6px/1.3 var(--mono); color: var(--muted); margin-top: 8px; letter-spacing: -.01em; white-space: nowrap; }
+  .abs { position: absolute; }
+
+  /* 01 糸の交点 */
+  .ot { background: #19283f; }
+  .ot .pat { inset: 0 0 auto 0; height: 128px; background: url(../../../skills/okinawa-thread-ui/assets/thread-pattern.svg) right top / 136px 128px; opacity: .9; }
+  .ot .rail { left: 10px; top: 150px; bottom: 14px; width: 16px; background:
+      repeating-linear-gradient(90deg, rgba(138,168,178,.55) 0 1px, transparent 1px 4px),
+      repeating-linear-gradient(0deg, rgba(138,168,178,.55) 0 1px, transparent 1px 4px), #213551; }
+  .ot .dbl { left: 34px; right: 10px; top: 150px; border-top: 3px double #6c8094; }
+  .ot .row { left: 34px; right: 10px; height: 7px; background: rgba(238,235,226,.22); }
+  .ot .sel { left: 34px; right: 10px; height: 16px; background: #f2e8cd; }
+  .ot .bar { left: 34px; height: 4px; background: #afc7d1; }
+
+  /* 02 折本 */
+  .hp { background: #fbf8ee; }
+  .hp .fold { top: 22px; height: 210px; width: 20px; }
+  .hp .fold i { position: absolute; left: 8px; width: 3px; background: #391e37; opacity: .75; }
+  .hp .band { left: 0; right: 0; top: 232px; bottom: 0; background: #542240; }
+  .hp .band i { position: absolute; left: 12px; height: 3px; background: #f2c7b5; opacity: .8; }
+
+  /* 03 二色刷り */
+  .jr { background: #f3eee2; }
+  .jr .dots { right: -10px; top: -10px; width: 90px; height: 90px; background: radial-gradient(circle, #ff579b 0 1.8px, transparent 2.2px) 0 0 / 7px 7px;
+      -webkit-mask: radial-gradient(circle at 100% 0, #000 30%, transparent 72%); mask: radial-gradient(circle at 100% 0, #000 30%, transparent 72%); }
+  .jr .hd { left: 12px; top: 56px; font: 900 30px/1 var(--sans); color: #2948a0; text-shadow: 4px 3px 0 #ff579b; letter-spacing: -.02em; }
+  .jr .rule { left: 10px; right: 10px; border-top: 2px dotted rgba(41,72,160,.5); }
+  .jr .solid { left: 10px; right: 10px; border-top: 3px solid #2948a0; }
+  .jr .ln { left: 12px; height: 5px; background: #2948a0; opacity: .85; }
+  .jr .pick { left: 8px; right: 8px; height: 30px; border: 2px solid #23397f;
+      background: radial-gradient(circle, #fac4db 0 1.6px, transparent 2px) 0 0 / 5px 5px, #fffdf8; box-shadow: 3px 3px 0 #ff579b; }
+
+  /* 04 汀線 */
+  .ks { background: #f8f9f1; }
+  .ks .shore { inset: 0 0 auto 0; height: 150px; background: #f5f4eb url(../../../skills/k-shoreline-ui/assets/k-shore.svg) 30% 0 / auto 150px no-repeat; }
+  .ks .land { left: 0; width: 56px; top: 196px; height: 26px; background: #d6e7da; border-left: 3px solid #1f5e52; }
+  .ks .row { left: 8px; width: 40px; height: 5px; background: #c6d4ca; }
+  .ks svg { position: absolute; left: 0; top: 160px; }
+
+  /* 05 標示盤 */
+  .ls { background: #191c19; padding: 0; }
+  .ls .cell { background: #30342f; }
+  .ls .amber { background: #f4b741; }
+  .ls svg.dots .on { fill: #d5d9cf; } .ls svg.dots .off { fill: #d5d9cf; opacity: .1; }
+  .ls .amber svg.dots .on { fill: #24251f; } .ls .amber svg.dots .off { fill: #24251f; opacity: .13; }
+  .ls .tick { position: absolute; width: 6px; height: 10px; }
+
+  /* 06 御庭 */
+  .mc { background: #f8f4eb; }
+  .mc .roof { inset: 0 0 auto 0; height: 64px; background: url(../../../skills/m-courtyard-ui/assets/courtyard.svg) 50% 50% / auto 64px; }
+  .mc .stone { left: 0; right: 0; top: 64px; height: 18px; background: #eae2d2; border-bottom: 1px solid #c3b39a; }
+  .mc .post { top: 110px; bottom: 26px; width: 7px; background: #88392c; }
+  .mc .sheet { left: 22px; right: 22px; top: 118px; bottom: 34px; background: #fffbf1; border: 1px solid #aa8550; outline: 1px solid #aa8550; outline-offset: 3px; }
+  .mc .main { left: 32px; right: 32px; top: 186px; text-align: center; font: 600 15px/1 var(--serif); color: #2e241c; }
+  .mc .ref { width: 12px; height: 4px; background: #675848; opacity: .55; }
+
+  /* 07 型と彩 */
+  .ns { background: #fff9e9; }
+  .ns .indigo { left: 8px; right: 8px; top: 10px; height: 190px; background: #234764; border-radius: 22px 4px; overflow: hidden; }
+  .ns .indigo .flower { position: absolute; left: -6px; top: 32px; width: 130px; height: 156px; background: url(../../../skills/n-stencil-ui/assets/flower.svg) center / contain no-repeat; }
+  .ns .gold { left: 16px; top: 22px; width: 46px; height: 14px; background: #f7bf49; border-radius: 8px 2px; }
+  .ns .mint { left: 8px; right: 8px; top: 212px; height: 62px; background: #dcebe0; border-radius: 16px 3px; }
+  .ns .peach { left: 8px; right: 8px; top: 284px; bottom: 10px; background: #f4d7bd; border-radius: 16px 3px; }
+  .ns .field { left: 18px; right: 18px; height: 12px; background: #fffdf5; border: 1px solid #576976; border-radius: 2px; }
+</style>
+</head>
+<body>
+<div class="frame"></div>
+
+<div class="title">
+  <div class="kicker">AGENT SKILLS · CLAUDE CODE / CODEX</div>
+  <h1>design-skills</h1>
+  <p class="ja">七つの UI デザインの見本帳</p>
+  <p class="lead">名前を指定して、Web アプリの画面に<br>当てはめる、再利用できる Agent Skill。<br>設計の考え方が異なる、独立した7案。</p>
+  <div class="meta"><span>v0.3.1 · 7 SKILLS</span><span>MIT LICENSE</span></div>
+</div>
+
+<div class="book">
+  <div class="card"><div class="sw ot" id="ot"></div><div class="label"><div class="no">01</div><div class="nm">糸の交点</div><div class="id">okinawa-thread-ui</div></div></div>
+  <div class="card"><div class="sw hp" id="hp"></div><div class="label"><div class="no">02 · H′</div><div class="nm">折本</div><div class="id">h-prime-ui</div></div></div>
+  <div class="card"><div class="sw jr" id="jr"></div><div class="label"><div class="no">03 · J</div><div class="nm">二色刷り</div><div class="id">j-risograph-ui</div></div></div>
+  <div class="card"><div class="sw ks" id="ks"></div><div class="label"><div class="no">04 · K</div><div class="nm">汀線</div><div class="id">k-shoreline-ui</div></div></div>
+  <div class="card"><div class="sw ls" id="ls"></div><div class="label"><div class="no">05 · L</div><div class="nm">標示盤</div><div class="id">l-signage-ui</div></div></div>
+  <div class="card"><div class="sw mc" id="mc"></div><div class="label"><div class="no">06 · M</div><div class="nm">御庭</div><div class="id">m-courtyard-ui</div></div></div>
+  <div class="card"><div class="sw ns" id="ns"></div><div class="label"><div class="no">07 · N</div><div class="nm">型と彩</div><div class="id">n-stencil-ui</div></div></div>
+</div>
+
+<script src="../../../skills/l-signage-ui/assets/dot-digits.js"></script>
+<script>
+  function el(parent, cls, style, html) {
+    var d = document.createElement('div');
+    d.className = 'abs ' + cls; if (style) d.style.cssText = style; if (html) d.innerHTML = html;
+    parent.appendChild(d); return d;
+  }
+  var $ = function (id) { return document.getElementById(id); };
+
+  // 01 糸の交点：見出しの右端の模様、格子帯、章の二重罫、行と選択、横棒
+  var ot = $('ot');
+  el(ot, 'pat'); el(ot, 'rail'); el(ot, 'dbl');
+  [168, 184, 200].forEach(function (y, i) { el(ot, 'row', 'top:' + y + 'px;right:' + (10 + i * 12) + 'px'); });
+  el(ot, 'sel', 'top:216px');
+  [244, 256, 268, 280].forEach(function (y, i) { el(ot, 'bar', 'top:' + y + 'px;width:' + [52, 36, 44, 22][i] + 'px'); });
+  el(ot, 'dbl', 'top:300px');
+  [314, 330].forEach(function (y) { el(ot, 'row', 'top:' + y + 'px'); });
+
+  // 02 折本：縦組みの面を右から左へ。選んだ面の葡萄色が下の帯へ続く
+  var hp = $('hp');
+  var w = hp.clientWidth, n = 4, fw = (w - 12) / n;
+  for (var i = 0; i < n; i++) {
+    var x = w - 6 - fw * (i + 1);
+    var sel = i === 1;
+    var f = el(hp, 'fold', 'left:' + x + 'px;width:' + fw + 'px;background:' + (sel ? '#542240' : (i % 2 ? '#eee5e8' : '#e2d4dd')) +
+      ';clip-path:polygon(0 ' + (i % 2 ? 4 : 0) + 'px,100% ' + (i % 2 ? 0 : 4) + 'px,100% 100%,0 100%);' + (sel ? 'height:220px' : ''));
+    [[22, 92], [46, 60]].forEach(function (s, k) {
+      var b = document.createElement('i');
+      b.style.cssText = 'top:' + s[0] + 'px;height:' + (s[1] - i * 8 + (k ? 10 : 0)) + 'px;left:' + (k ? 4 : 11) + 'px;' + (sel ? 'background:#fbf3f0;opacity:.9' : '');
+      f.appendChild(b);
+    });
+  }
+  var band = el(hp, 'band');
+  [[20, 52], [34, 34], [56, 62], [70, 40], [92, 48]].forEach(function (s) {
+    var b = document.createElement('i'); b.style.cssText = 'top:' + s[0] + 'px;width:' + s[1] + 'px'; band.appendChild(b);
+  });
+
+  // 03 二色刷り：青の版の大見出しとピンクの版ずれ、網点、点線の罫、選んだ行の網点の地
+  var jr = $('jr');
+  el(jr, 'dots'); el(jr, 'hd', null, '貸出');
+  el(jr, 'solid', 'top:104px');
+  [118, 140, 162].forEach(function (y, i) { el(jr, 'ln', 'top:' + y + 'px;width:' + [58, 44, 66][i] + 'px'); el(jr, 'rule', 'top:' + (y + 13) + 'px'); });
+  el(jr, 'pick', 'top:186px');
+  [232, 254, 276, 298].forEach(function (y, i) { el(jr, 'ln', 'top:' + y + 'px;width:' + [50, 64, 38, 56][i] + 'px'); el(jr, 'rule', 'top:' + (y + 13) + 'px'); });
+
+  // 04 汀線：表題の等高線、選んだ行（陸）から続く詳細の面（海）と、その左端の曲線
+  var ks = $('ks');
+  el(ks, 'shore');
+  [174, 186].forEach(function (y) { el(ks, 'row', 'top:' + y + 'px'); });
+  el(ks, 'land');
+  [234, 246, 258, 270, 282].forEach(function (y) { el(ks, 'row', 'top:' + y + 'px'); });
+  var kw = ks.clientWidth, kh = ks.clientHeight - 160;
+  ks.insertAdjacentHTML('beforeend',
+    '<svg width="' + kw + '" height="' + kh + '" viewBox="0 0 ' + kw + ' ' + kh + '">' +
+    '<path d="M56 0 C 40 30, 74 46, 56 62 S 44 120, 60 160 S 50 220, 58 ' + kh + ' L ' + kw + ' ' + kh + ' L ' + kw + ' 0 Z" fill="#e3eee6"/>' +
+    '<path d="M56 0 C 40 30, 74 46, 56 62 S 44 120, 60 160 S 50 220, 58 ' + kh + '" fill="none" stroke="#a9cdb9" stroke-width="1.5"/>' +
+    '<path d="M50 0 C 34 30, 68 46, 50 62 S 38 120, 54 160 S 44 220, 52 ' + kh + '" fill="none" stroke="#a9cdb9" stroke-width="1" opacity=".6"/>' +
+    '<rect x="70" y="44" width="22" height="6" fill="#1d4a44"/>' +
+    '<rect x="70" y="60" width="18" height="4" fill="#4d6762"/><rect x="70" y="72" width="22" height="4" fill="#4d6762"/>' +
+    '<rect x="70" y="96" width="20" height="14" rx="2" fill="#1f5e52"/>' +
+    '</svg>');
+
+  // 05 標示盤：暗い盤面の区画、呼び出し中だけ琥珀に点灯、ドット文字、1目盛り＝1件
+  var ls = $('ls');
+  var lw = ls.clientWidth;
+  function cell(y, h, amber) { return el(ls, 'cell' + (amber ? ' amber' : ''), 'left:4px;right:4px;top:' + y + 'px;height:' + h + 'px'); }
+  var c0 = cell(4, 30); c0.style.background = '#30342f';
+  [[38, 70, true, 12], [112, 70, false, 7], [186, 70, false, 3]].forEach(function (c) {
+    var box = cell(c[0], c[1], c[2]);
+    box.innerHTML = dotDigits(c[3], { width: 2, className: 'dots' });
+    var s = box.firstChild; s.style.cssText = 'position:absolute;left:10px;top:14px;height:40px;width:' + (40 * 11 / 7) + 'px';
+  });
+  var meter = cell(260, 120 - 4, false);
+  meter.style.bottom = '4px'; meter.style.height = 'auto';
+  for (var r = 0; r < 4; r++) for (var t = 0; t < 9; t++) {
+    var on = t < [7, 4, 9, 2][r];
+    var k = document.createElement('i'); k.className = 'tick';
+    k.style.cssText = 'left:' + (8 + t * 9) + 'px;top:' + (12 + r * 24) + 'px;background:' + (on ? '#d5d9cf' : 'rgba(213,217,207,.1)');
+    meter.appendChild(k);
+  }
+
+  // 06 御庭：瓦の帯、朱の柱と金の細罫で囲った作業面、中央の主題を左右の参照が支える
+  var mc = $('mc');
+  el(mc, 'roof'); el(mc, 'stone');
+  el(mc, 'post', 'left:8px'); el(mc, 'post', 'right:8px');
+  el(mc, 'sheet');
+  el(mc, 'main', null, '主題');
+  [150, 160, 230, 240].forEach(function (y) { el(mc, 'ref', 'top:' + y + 'px;left:32px'); el(mc, 'ref', 'top:' + y + 'px;right:32px'); });
+  el(mc, 'ref', 'top:210px;left:50%;margin-left:-14px;width:28px;height:2px;background:#aa8550;opacity:1');
+
+  // 07 型と彩：藍の欄と花枝、黄の現在地、淡緑と淡橙の欄。意味のまとまりは対角の二隅を丸める
+  var ns = $('ns');
+  var ind = el(ns, 'indigo'); ind.innerHTML = '<div class="flower"></div>';
+  el(ns, 'gold');
+  el(ns, 'mint');
+  el(ns, 'field', 'top:236px'); el(ns, 'field', 'top:254px');
+  el(ns, 'peach');
+  el(ns, 'field', 'top:306px');
+</script>
+</body>
+</html>
