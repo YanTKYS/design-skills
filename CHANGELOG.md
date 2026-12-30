@@ -6,6 +6,10 @@
 
 ## [0.3.2] - 2026-12-30
 
+### Added
+
+- Release に、全 Skill のフォルダーをまとめた ZIP（`design-skills-vX.Y.Z.zip`）を添付。[Issue #47](https://github.com/YanTKYS/design-skills/issues/47)
+
 ### Fixed
 
 - 折本・二色刷り・汀線・標示盤で、トークンを `:root` からテーマのルートへ移すと、中間・狭い幅の余白や列幅の切り替えが効かない問題を修正。[Issue #45](https://github.com/YanTKYS/design-skills/issues/45)
