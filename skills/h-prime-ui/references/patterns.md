@@ -58,7 +58,7 @@ body { margin: 0; background: var(--hp-ground); color: var(--hp-ink); font: var(
 
 ```css
 .hp-faces { display: flex; flex-direction: row-reverse; margin: 0; padding: 0; list-style: none; }
-.hp-face { display: grid; grid-template-rows: auto 1fr auto auto; flex: 1 1 0; min-width: 0; padding: calc(var(--hp-tilt) + 14px) 12px 12px;
+.hp-face { box-sizing: border-box; display: grid; grid-template-rows: auto 1fr auto auto; flex: 1 1 0; min-width: 0; padding: calc(var(--hp-tilt) + 14px) 12px 12px;
   background: var(--hp-page-l); border-left: 1px solid var(--hp-fold); clip-path: polygon(0 0, 100% var(--hp-tilt), 100% 100%, 0 100%); }
 .hp-face:nth-child(even) { background: var(--hp-page-r); clip-path: polygon(0 var(--hp-tilt), 100% 0, 100% 100%, 0 100%); }
 .hp-face__id { margin: 0; padding-bottom: 8px; border-bottom: 1px solid var(--hp-line); font-family: var(--hp-mono); font-weight: 700; }
@@ -211,13 +211,15 @@ body { margin: 0; background: var(--hp-ground); color: var(--hp-ink); font: var(
 ## 6. 中間の幅・狭い幅
 
 ```css
+/* このファイルの CSS は tokens.css の変数の定義より後に読み込む。変数を .hp-theme 以外（[data-theme] など）に移したときは、
+   下の「:root, .hp-theme」も同じセレクターにする（変数を置いた要素で上書きしないと、狭い幅の値が効かない）。 */
 @media (max-width: 1099px) {
-  :root { --hp-pad: 28px; }
+  :root, .hp-theme { --hp-pad: 28px; }
   .hp-faces { flex-wrap: wrap; }          /* 上の段の右端が先頭のまま */
   .hp-face { flex: 0 0 25%; }
 }
 @media (max-width: 759px) {
-  :root { --hp-pad: 16px; --hp-tilt: 8px; --hp-book-tilt: 8px; --hp-page-title: 40px; }
+  :root, .hp-theme { --hp-pad: 16px; --hp-tilt: 8px; --hp-book-tilt: 8px; --hp-page-title: 40px; }
   .hp-title { font-size: 36px; }
   /* 面：横組みの帯を上から積む（先頭が上） */
   .hp-faces { flex-direction: column; flex-wrap: nowrap; }

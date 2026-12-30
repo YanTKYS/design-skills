@@ -227,9 +227,11 @@ function renderSortHeads(table, key, dir) {
 ## 7. 狭い幅
 
 ```css
-@media (max-width: 1099px) { :root { --jr-pad: 28px; } }
+/* このファイルの CSS は tokens.css の変数の定義より後に読み込む。変数を .jr-theme 以外（[data-theme] など）に移したときは、
+   下の「:root, .jr-theme」も同じセレクターにする（変数を置いた要素で上書きしないと、狭い幅の値が効かない）。 */
+@media (max-width: 1099px) { :root, .jr-theme { --jr-pad: 28px; } }
 @media (max-width: 759px) {
-  :root { --jr-pad: 16px; }
+  :root, .jr-theme { --jr-pad: 16px; }
   .jr-hero { --band: 48px; }
   .jr-title { font-size: 38px; }
   .jr-hero__dots { width: 260px; right: -40px; }

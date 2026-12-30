@@ -53,7 +53,10 @@
   color: var(--ns-ink);
   border: 2px solid currentColor;
 }
-.ns-theme :focus-visible { outline: 3px solid var(--ns-focus); outline-offset: 3px; }
+:where(.ns-theme) :focus-visible { outline: 3px solid var(--ns-focus); outline-offset: 3px; }
+/* 藍の面の中の操作は明るい枠。その中の黄の面では元の色に戻す。.ns-header は対象アプリの濃色の帯のクラスに合わせる */
+:where(.ns-theme) :is(.ns-header, .ns-title, .ns-steps) :focus-visible { outline-color: var(--ns-paper); }
+:where(.ns-theme) .ns-steps [aria-current="step"] :focus-visible { outline-color: var(--ns-focus); }
 @media (forced-colors: active) {
   .ns-theme :is([aria-expanded="true"], [aria-current="step"]) { border-color: Highlight; }
 }

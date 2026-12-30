@@ -4,6 +4,21 @@
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-30
+
+### Fixed
+
+- 折本・二色刷り・汀線・標示盤で、トークンを `:root` からテーマのルートへ移すと、中間・狭い幅の余白や列幅の切り替えが効かない問題を修正。[Issue #45](https://github.com/YanTKYS/design-skills/issues/45)
+- 糸の交点の狭幅の表で、`hidden` で閉じた詳細行を掲載例の CSS が再表示する問題を修正。
+- 折本の面に `box-sizing: border-box` を指定し、リセット CSS のないアプリでも中間の幅で1段4面に収まるようにした。
+- 糸の交点の掲載例で、狭い幅では見出しの模様を省いて見出しの幅を戻し、選択欄にもエラーの太枠を付け、スクロールバーなどの配色をテーマの中だけ暗い地に合わせた。
+
+### Changed
+
+- 糸の交点は、ほかの6つと同じく「糸の交点」「okinawa-thread」の名前を挙げた依頼だけで使う書き方に統一。「沖縄テーマ」だけの依頼では使わない。
+- 7種類の適用手順と自己点検、導入ガイドに、依頼された範囲の画面・共通部品・ダイアログ・例外状態を先に洗い出し、適用しないものは理由を報告する旨を追記。
+- 御庭・型と彩に、濃色の面で明るい枠へ切り替えるフォーカスの CSS 例を追加。
+
 ## [0.3.1] - 2026-12-01
 
 ### Fixed
@@ -54,7 +69,8 @@
 
 - UI の例の不具合：表示の重なり（汀線の右の列）、コントラスト（折本の「詳細を閉じる」、標示盤の並べ替えの矢印）、入力欄（必須の `required`、糸の交点の幅とテーマの範囲）、汀線のグラフ（0期間・1期間）。
 
-[Unreleased]: https://github.com/YanTKYS/design-skills/compare/v0.3.1...HEAD
+[Unreleased]: https://github.com/YanTKYS/design-skills/compare/v0.3.2...HEAD
+[0.3.2]: https://github.com/YanTKYS/design-skills/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/YanTKYS/design-skills/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/YanTKYS/design-skills/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/YanTKYS/design-skills/compare/v0.1.0...v0.2.0
