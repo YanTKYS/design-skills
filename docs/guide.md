@@ -114,7 +114,13 @@ README に載せた2つ（糸の交点・標示盤）のほかの例です。ど
 
 - 配布版は、リポジトリ全体で1つの版番号とタグ（例：`v0.3.2`）で示します。各 `SKILL.md` の `metadata.version`（例：`"0.3.2"`）は、そのタグの版と同じです。フォルダーだけをコピーした後も、コピー先の `SKILL.md` で、どの版から取ったかが分かります。
 - 配布タグ以外からコピーする場合は、元のコミットも控えてください。
-- 決まった版を取るときは、[Releases](https://github.com/YanTKYS/design-skills/releases) から入手するか、タグを指定して clone します。
+- 決まった版は、次のどれかで取ります。どれも Skill の中身は同じで、使う Skill のフォルダーを[配置先](#配置先)へコピーします。
+
+| 入手のしかた | 中身 |
+| --- | --- |
+| [Releases](https://github.com/YanTKYS/design-skills/releases) の `design-skills-vX.Y.Z.zip`（`v0.3.2` から） | `skills/` の全 Skill のフォルダーだけ（`references/`・`assets/`・`LICENSE` を含む）。Skill を使うだけならこれで足ります |
+| Releases の「Source code」（GitHub が自動で付ける） | README・`docs/`・検査用のスクリプトなどを含むリポジトリ全体 |
+| タグを指定した clone（下の例） | リポジトリ全体と Git の履歴。上の[コマンドでコピーする](#コマンドでコピーする)の例はこの形が前提で、ZIP を使うときは `src` を展開先の `skills/<Skill 名>` に変えます |
 
 ```bash
 # vX.Y.Z は、Releases にある使う版のタグに置き換える

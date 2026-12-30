@@ -1,0 +1,107 @@
+name: Release skills
+
+# 手動実行だけ。版番号は SKILL.md から取り、実行時の main のコミット（GITHUB_SHA）を公開する。
+# 手順と失敗時の確認先：docs/repository-settings.md の「正式リリース」
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: release-skills
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+    outputs:
+      tag: ${{ steps.prepare.outputs.tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - run: pip install -r scripts/requirements.txt
+      - run: python scripts/validate-skills.py
+      - name: Prepare release notes and archive
+        id: prepare
+        shell: bash
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          tag=$(python scripts/prepare-release.py "$RUNNER_TEMP/release")
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release
+          path: ${{ runner.temp }}/release
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 7
+
+  publish:
+    needs: prepare
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write # ドラフトの確認にも、タグと Release の作成にも要る
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ needs.prepare.outputs.tag }}
+      API: repos/${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release
+          path: release
+
+      - name: Stop if the tag or release already exists (including drafts)
+        shell: bash
+        run: |
+          gh api "$API/git/matching-refs/tags/$TAG" --jq '.[].ref' > refs.txt
+          gh api --paginate "$API/releases?per_page=100" --jq '.[].tag_name' > tags.txt
+          if grep -Fxq "refs/tags/$TAG" refs.txt || grep -Fxq "$TAG" tags.txt; then
+            echo "::error::$TAG のタグまたは Release（ドラフトを含む）が既にあります。上書きせずに停止しました。"
+            exit 1
+          fi
+
+      - name: Create a draft and attach the verified ZIP
+        id: draft
+        shell: bash
+        run: |
+          file="design-skills-$TAG.zip"
+          id=$(gh api --method POST "$API/releases" --jq '.id' \
+            -f tag_name="$TAG" -f name="$TAG" -f target_commitish="$GITHUB_SHA" \
+            -F body=@release/notes.md -F draft=true)
+          [[ "$id" =~ ^[0-9]+$ ]]
+          echo "id=$id" >> "$GITHUB_OUTPUT"
+          asset=$(curl --fail-with-body --silent --show-error \
+            -H "Authorization: Bearer $GH_TOKEN" -H "Content-Type: application/zip" \
+            --data-binary "@release/$file" \
+            "https://uploads.github.com/$API/releases/$id/assets?name=$file" |
+            jq -er --arg name "$file" 'select(.state == "uploaded" and .name == $name) | .id')
+          # 添付した ZIP を取り直し、検査した ZIP と同じことを確かめてから公開へ進む
+          gh api -H "Accept: application/octet-stream" "$API/releases/assets/$asset" > attached.zip
+          cmp "release/$file" attached.zip
+
+      - name: Create the tag and publish
+        shell: bash
+        env:
+          RELEASE_ID: ${{ steps.draft.outputs.id }}
+        run: |
+          # タグの新規作成だけの API。直前に同じタグが作られていれば失敗し、既存のタグは動かない
+          gh api --method POST "$API/git/refs" --jq '.object.sha' \
+            -f ref="refs/tags/$TAG" -f sha="$GITHUB_SHA"
+          url=$(gh api --method PATCH "$API/releases/$RELEASE_ID" --jq '.html_url' -F draft=false)
+          echo "$TAG を公開しました：$url" | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Report failure
+        if: failure()
+        shell: bash
+        run: |
+          echo "::error::失敗したステップのログと、Tags・Releases（ドラフトと添付を含む）を確認してください。手順は docs/repository-settings.md の「正式リリース」にあります。"

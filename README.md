@@ -155,7 +155,7 @@ Skill は**使うアプリのリポジトリ（またはユーザーの設定フ
 
 ### 版（バージョン）
 
-配布版は、リポジトリ全体で1つの版番号とタグ（`vX.Y.Z` の形）で示し、各 `SKILL.md` の `metadata.version` と一致します。決まった版は [Releases](https://github.com/YanTKYS/design-skills/releases) から入手するか、タグを指定して clone します。版の扱いの詳細は[導入ガイド](docs/guide.md#版バージョン)、版ごとの変更は [CHANGELOG.md](CHANGELOG.md) にあります。
+配布版は、リポジトリ全体で1つの版番号とタグ（`vX.Y.Z` の形）で示し、各 `SKILL.md` の `metadata.version` と一致します。決まった版は、[Releases](https://github.com/YanTKYS/design-skills/releases) に添付の `design-skills-vX.Y.Z.zip`（7つの Skill のフォルダーだけをまとめたもの。`v0.3.2` から）で入手するか、タグを指定して clone します。版の扱いの詳細は[導入ガイド](docs/guide.md#版バージョン)、版ごとの変更は [CHANGELOG.md](CHANGELOG.md) にあります。
 
 ```bash
 # vX.Y.Z は、Releases にある使う版のタグに置き換える
@@ -202,4 +202,4 @@ Skill の元になったデザインと、Skill を作ったときの見本は d
 - 元の Skill（正本）は [YanTKYS/design-skills](https://github.com/YanTKYS/design-skills) です。更新はここで行います。
 - この許諾は、このリポジトリのファイルだけに及びます。[design-lab](https://github.com/YanTKYS/design-lab) の比較サイト・見本、比較サイトで並べている公開デザインシステムの素材には及びません（それぞれの許諾条件に従います）。
 
-リポジトリの説明文・Topics・共有用の画像（Social preview）の設定方法は [docs/repository-settings.md](docs/repository-settings.md) にあります（リポジトリの管理者向け）。
+リポジトリの説明文・Topics・共有用の画像（Social preview）の設定方法は [docs/repository-settings.md](docs/repository-settings.md) にあります（リポジトリの管理者向け）。正式リリースの手順も同じ文書にあります。
