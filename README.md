@@ -24,7 +24,7 @@
 
 宮古上布に着想した濃藍の地に、本文左の格子帯、章の二重罫、「章｜項目名｜値」の縦の軸。
 
-<sub>**Skill**　[`okinawa-thread-ui`](skills/okinawa-thread-ui/SKILL.md)<br>**呼び方**　「糸の交点で」「沖縄テーマ（糸の交点）で」<br>**向く用途**　情報の一覧と整理、文書・メモの管理<br>**見本**　業務メモ（[検証記録](https://github.com/YanTKYS/design-lab/blob/main/examples/okinawa-thread-memo/VERIFICATION.md)）</sub>
+<sub>**Skill**　[`okinawa-thread-ui`](skills/okinawa-thread-ui/SKILL.md)<br>**呼び方**　「糸の交点で」「okinawa-thread で」<br>**向く用途**　情報の一覧と整理、文書・メモの管理<br>**見本**　業務メモ（[検証記録](https://github.com/YanTKYS/design-lab/blob/main/examples/okinawa-thread-memo/VERIFICATION.md)）</sub>
 
 </td>
 <td width="50%" valign="top">

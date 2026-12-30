@@ -28,7 +28,7 @@
 ```
 
 ```css
-.ot-theme { background: var(--ot-ground); color: var(--ot-text); font-family: var(--ot-font-gothic); line-height: var(--ot-line-height); }
+.ot-theme { color-scheme: dark; background: var(--ot-ground); color: var(--ot-text); font-family: var(--ot-font-gothic); line-height: var(--ot-line-height); }
 .ot-topbar { background: var(--ot-topbar); color: var(--ot-text); padding: 10px 24px; border-bottom: 1px solid var(--ot-line); }
 .ot-hero { position: relative; background: var(--ot-hero); padding: 28px 24px; overflow: hidden; }
 .ot-hero__title { font-family: var(--ot-font-mincho); font-size: 28px; }
@@ -38,7 +38,9 @@
   background: url(thread-pattern.svg) right top / 136px 128px repeat; }
 ```
 
-小さな画面では見出し面を低くし、模様を省いてよい。
+小さな画面では見出し面を低くし、模様を省いてよい。省くときは、模様のために狭めた見出しの幅（`max-width`）も戻す（7 の例）。
+
+`color-scheme: dark` は、スクロールバーや素の部品を暗い地に合わせる指定。標準のテーマに効かないよう、`:root` ではなく `.ot-theme` に置く。明るい入力欄には `color-scheme: light` を付け、日付欄のカレンダーの印などが地に埋もれないようにする（3 の例）。
 
 テーマを当てる画面のいちばん外側の要素に `.ot-theme` を付ける。属性や疑似クラスで当てる規則（選択のチェック、フォーカスの枠など）は、`.ot-theme` の中だけに効かせる（6 を参照）。`tokens.css` の変数も `:root` から `.ot-theme` に移せば、この中だけに効く。
 
@@ -79,7 +81,7 @@
 .ot-field { display: grid; grid-template-columns: 172px 1fr; gap: 0 16px; padding: 12px 0; border-bottom: var(--ot-row-line); }
 .ot-field > label { border-right: var(--ot-axis); padding-right: 12px; }
 .ot-req { border-left: 1px solid var(--ot-rule); padding-left: .5em; margin-left: .5em; font-size: .85em; }
-.ot-field input, .ot-field textarea, .ot-field select { box-sizing: border-box; width: 100%; background: var(--ot-input); color: var(--ot-input-text);
+.ot-field input, .ot-field textarea, .ot-field select { color-scheme: light; box-sizing: border-box; width: 100%; background: var(--ot-input); color: var(--ot-input-text);
   border: 1px solid var(--ot-rule); border-radius: 0; font: inherit; padding: 8px 10px; }
 ```
 
@@ -124,7 +126,7 @@
 /* フォーカス：選択とは別の色と形。プログラムで移した tabindex="-1" の要素にも */
 .ot-theme :is(:focus-visible, [tabindex="-1"]:focus) { outline: var(--ot-focus-ring); outline-offset: 2px; box-shadow: 0 0 0 2px var(--ot-ground); }
 /* エラー */
-.ot-field--error input, .ot-field--error textarea { border: 3px solid var(--ot-error-line); }
+.ot-field--error input, .ot-field--error textarea, .ot-field--error select { border: 3px solid var(--ot-error-line); }
 .ot-error { color: var(--ot-error); font-weight: 700; } /* 「エラー：」で始め、理由と直し方を書く */
 ```
 
@@ -134,6 +136,8 @@
 
 ```css
 @media (max-width: 599px) {
+  .ot-hero__pattern { display: none; }
+  .ot-hero__title, .ot-hero__lead { max-width: none; }
   .ot-chapter, .ot-field { grid-template-columns: 1fr; }
   .ot-chapter__title, .ot-field > label { border-right: 0; padding-right: 0; }
   .ot-body { padding-left: calc(16px + 20px); }
@@ -141,7 +145,7 @@
   .ot-kpi { grid-template-columns: 1fr auto; }
   /* 操作のない見出しの表だけ、行ごとのラベル付きの塊にする */
   .ot-ledger--static-head thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .ot-ledger--static-head tr, .ot-ledger--static-head td { display: block; }
+  .ot-ledger--static-head tr:not([hidden]), .ot-ledger--static-head td { display: block; } /* 閉じた詳細行（hidden）は表示しない */
   .ot-ledger--static-head td[data-label]::before { content: attr(data-label); display: block; color: var(--ot-muted); font-size: .85em; }
 }
 ```

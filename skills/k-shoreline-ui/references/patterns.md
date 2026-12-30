@@ -281,9 +281,11 @@ function chartPaths(counts) {
 ## 7. 狭い幅
 
 ```css
-@media (max-width: 1099px) { :root { --k-pad: 28px; } }
+/* このファイルの CSS は tokens.css の変数の定義より後に読み込む。変数を .k-theme 以外（[data-theme] など）に移したときは、
+   下の「:root, .k-theme」も同じセレクターにする（変数を置いた要素で上書きしないと、狭い幅の値が効かない）。 */
+@media (max-width: 1099px) { :root, .k-theme { --k-pad: 28px; } }
 @media (max-width: 759px) {
-  :root { --k-pad: 16px; }
+  :root, .k-theme { --k-pad: 16px; }
   .k-hero { position: relative; min-height: 0; }
   .k-hero__text { position: relative; z-index: 1; padding-top: 46px; }
   .k-hero__art { position: absolute; top: 0; left: 0; right: 0; height: 34px; min-width: 0; background-position: right top; background-size: auto 154px; } /* 表題の上の細い帯だけ */

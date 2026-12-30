@@ -267,14 +267,16 @@ function ticks(n, max) {
 ## 8. 狭い幅
 
 ```css
+/* このファイルの CSS は tokens.css の変数の定義より後に読み込む。変数を .ls-theme 以外（[data-theme] など）に移したときは、
+   下の「:root, .ls-theme」も同じセレクターにする（変数を置いた要素で上書きしないと、狭い幅の値が効かない）。 */
 @media (max-width: 999px) {
-  :root { --ls-pad: 24px; --ls-rail-width: 180px; }
+  :root, .ls-theme { --ls-pad: 24px; --ls-rail-width: 180px; }
   .ls-cells { grid-template-columns: minmax(0, 1fr); }
   .ls-now__label { font-size: 22px; }
   .ls-now .l-dots { height: 26px; width: calc(var(--w) * 26px / 7); }
 }
 @media (max-width: 759px) {
-  :root { --ls-pad: 16px; }
+  :root, .ls-theme { --ls-pad: 16px; }
   .ls-title { font-size: 36px; }
   .ls-states { grid-template-columns: repeat(2, minmax(0, 1fr)); }   /* 3列では状態名が1字ずつ折り返す */
   .ls-state__face { min-height: 54px; padding: 6px 10px; }

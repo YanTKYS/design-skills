@@ -44,6 +44,12 @@
 
 ## ヘッダー、フォーム、集計
 
+~~~css
+:where(.mc-theme) :focus-visible { outline: 3px solid var(--mc-focus); outline-offset: 3px; }
+/* 濃色の帯の中の操作。.mc-header は対象アプリの帯のクラスに合わせる */
+:where(.mc-theme) .mc-header :focus-visible { outline-color: var(--mc-on-dark); }
+~~~
+
 - 濃色の帯では文字とボタンの文字を `--mc-on-dark` にし、ボタンのホバー面には `--mc-header-hover` を使う。フォーカスには明るい外枠を付け、生成りの作業面では `--mc-focus` の外枠にする。
 - 複数の章を持つ入力なら、各 `section` に見出しを付け、`grid-template-columns: minmax(8rem, 1fr) minmax(0, 3fr)` で章名と入力欄をそろえる。狭幅では1列にする。エラーは欄の文言と太枠、`aria-describedby` で示す。入力→確認の主ボタンが1つなら中央に置き、戻る・取消などの操作とは順序を区別する。
 - 集計で主指標と2つの関連値が既にあるなら、上の主題→参照値の順で書き、軸を共有する。値・単位・期間を文字で示す。狭幅では主指標から一列に読む。

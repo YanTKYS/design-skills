@@ -1,6 +1,6 @@
 ---
 name: okinawa-thread-ui
-description: Applies the "糸の交点" (Okinawa-themed, thread-intersection) visual design to a web UI — deep indigo ground, light plain input surfaces, a thin lattice rail, double-ruled chapters, and chapter / label / value axes — when asked to design a new screen or restyle an existing screen in the 糸の交点 / 沖縄テーマ style. Covers lists, forms, dashboards and small apps (memos, reservations). Do not use for unrelated coding, refactoring or other design styles.
+description: Applies the "糸の交点" (Okinawa-themed, thread-intersection) visual design to a web UI — deep indigo ground, light plain input surfaces, a thin lattice rail, double-ruled chapters, and chapter / label / value axes — for lists, forms, dashboards and small apps (memos, reservations). Use only when the user asks for 糸の交点 or okinawa-thread by name for a new or existing screen. Do not use for general Okinawan or Japanese themes, generic dark or indigo themes, other design styles, or unrelated coding.
 license: MIT
 compatibility: Plain HTML/CSS (optionally JS). Works offline; no CDN, web font or external API is required.
 metadata:
@@ -16,14 +16,15 @@ metadata:
 
 ## 使う場面
 
-- 「糸の交点」「沖縄テーマ」の見た目で、新しい画面を作る／既存の画面を改修する依頼。
+- 「糸の交点」「okinawa-thread」の名前を挙げて、新しい画面を作る／既存の画面を改修する依頼。
 - 一覧・フォーム・集計に限らず、メモ・予約・設定など小さな画面にも使える。
 
-使わない場面：このデザインの指定がない作業、ほかのデザインシステムの適用、見た目と無関係な修正。
+使わない場面：このデザインの指定がない作業（「沖縄風に」「沖縄テーマで」だけの依頼を含む）、ほかのデザインシステムの適用、見た目と無関係な修正。
 
 ## 手順
 
 1. **対象を先に確認する。** 技術スタック（素の HTML か、フレームワークか）、既存の CSS の読み込み順、画面の目的・主要操作、入力の検証と保存の仕組み、既存のアクセシビリティ対応（ラベル、`aria-*`、フォーカス移動）を読む。動作・データ・保存処理は変えない。
+   - 依頼された範囲に含まれる画面・共通部品（ヘッダー・ナビなど）・ダイアログと、空・読み込み中・エラーなどの状態を、作業の前に洗い出す。範囲の外へは広げない。範囲内で適用しないものは、理由を報告する。
    - 既存のアプリに試すときは、依頼がない限り**現行のデザインを標準のまま残し**、この Skill を選べる追加のテーマとして入れる（明示的に置き換えを頼まれた場合や新しいアプリは別）。テーマを切り替える仕組みが既になく、切替の UI も頼まれていないなら、勝手に作らず依頼者に確かめる。切替を頼まれたら、標準を初期値にし、選んだテーマの保存・既存の明暗の配色モード・データ・主要操作・URL を保ち、テーマの CSS の範囲を分ける。
    - 独立適用の検証を明示的に依頼された場合は、検証用ブランチでデザインを置き換え、PR で現行画面と比較できる。正式採用はレビュー後に判断し、依頼のない切替 UI や検証画面の恒久的な複製は作らない。
    - Skill のコードや素材（`tokens.css` など）を取り込むときは、MIT の著作権表示と許諾文の全文（この Skill の `LICENSE`）を、アプリの配布物にも残す（1つの HTML ならコメント、静的サイトなら配布するファイルなど）。アプリ全体のライセンスは変えない。
@@ -37,6 +38,7 @@ metadata:
 
 ## 自己点検
 
+- [ ] 洗い出した画面・共通部品・ダイアログ・状態に、元のデザインのままの取り残しがない（適用しないものは理由を報告に書く）。
 - [ ] 濃藍の地に、本文・補助文字・入力欄の文字が十分に読める（目安：本文と入力欄は 4.5:1 以上）。
 - [ ] 本文左の格子帯、章の二重罫、「章｜項目名｜値」の縦軸がある。装飾だけでなく読み順になっている。
 - [ ] 主操作（生成りの塗り）・副操作（細い枠）・文字の操作（下線）が区別できる。
