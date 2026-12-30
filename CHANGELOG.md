@@ -4,6 +4,8 @@
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-30
+
 ### Fixed
 
 - 折本・二色刷り・汀線・標示盤で、トークンを `:root` からテーマのルートへ移すと、中間・狭い幅の余白や列幅の切り替えが効かない問題を修正。[Issue #45](https://github.com/YanTKYS/design-skills/issues/45)
@@ -67,7 +69,8 @@
 
 - UI の例の不具合：表示の重なり（汀線の右の列）、コントラスト（折本の「詳細を閉じる」、標示盤の並べ替えの矢印）、入力欄（必須の `required`、糸の交点の幅とテーマの範囲）、汀線のグラフ（0期間・1期間）。
 
-[Unreleased]: https://github.com/YanTKYS/design-skills/compare/v0.3.1...HEAD
+[Unreleased]: https://github.com/YanTKYS/design-skills/compare/v0.3.2...HEAD
+[0.3.2]: https://github.com/YanTKYS/design-skills/compare/v0.3.1...v0.3.2
 [0.3.1]: https://github.com/YanTKYS/design-skills/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/YanTKYS/design-skills/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/YanTKYS/design-skills/compare/v0.1.0...v0.2.0

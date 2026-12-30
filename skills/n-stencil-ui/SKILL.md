@@ -6,7 +6,7 @@ license: MIT
 compatibility: Plain HTML/CSS, optionally JavaScript for existing interactions. Offline, with no external services or fonts.
 metadata:
   source: "YanTKYS/design-lab n-stencil (15th comparison design, N案)"
-  version: "0.3.1"
+  version: "0.3.2"
 ---
 
 # 型と彩（N案）UI を適用する

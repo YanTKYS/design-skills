@@ -6,7 +6,7 @@
 
 設計の考え方が異なる**7つの独自の UI デザイン**を、AI エージェント（Claude Code、Codex など）に別の Web アプリへ当てはめさせるための、再利用できる Agent Skill です。見本を見てデザインを選び、その Skill のフォルダーを対象のアプリにコピーして、**デザインの名前を指定して**依頼します。
 
-**[デザインを選ぶ](#デザインを選ぶ)**　·　**[導入する](#導入する)**　·　[正式配布版 v0.3.1](https://github.com/YanTKYS/design-skills/releases/tag/v0.3.1)　·　[比較サイト（design-lab）](https://yantkys.github.io/design-lab/)　·　[導入ガイド](docs/guide.md)
+**[デザインを選ぶ](#デザインを選ぶ)**　·　**[導入する](#導入する)**　·　[最新の正式配布版](https://github.com/YanTKYS/design-skills/releases/latest)　·　[比較サイト（design-lab）](https://yantkys.github.io/design-lab/)　·　[導入ガイド](docs/guide.md)
 
 7つとも、依頼の中で**デザインの名前を指定したときだけ**使う想定です。「ダークな UI に」「緑系の UI に」「印刷物風に」のような一般的な依頼では使いません。
 
@@ -155,10 +155,11 @@ Skill は**使うアプリのリポジトリ（またはユーザーの設定フ
 
 ### 版（バージョン）
 
-配布版は、リポジトリ全体で1つの版番号とタグ（現在は `v0.3.1`）で示し、各 `SKILL.md` の `metadata.version` と一致します。決まった版は [Releases](https://github.com/YanTKYS/design-skills/releases) から入手するか、タグを指定して clone します。版の扱いの詳細は[導入ガイド](docs/guide.md#版バージョン)、版ごとの変更は [CHANGELOG.md](CHANGELOG.md) にあります。
+配布版は、リポジトリ全体で1つの版番号とタグ（`vX.Y.Z` の形）で示し、各 `SKILL.md` の `metadata.version` と一致します。決まった版は [Releases](https://github.com/YanTKYS/design-skills/releases) から入手するか、タグを指定して clone します。版の扱いの詳細は[導入ガイド](docs/guide.md#版バージョン)、版ごとの変更は [CHANGELOG.md](CHANGELOG.md) にあります。
 
 ```bash
-git clone --branch v0.3.1 https://github.com/YanTKYS/design-skills.git
+# vX.Y.Z は、Releases にある使う版のタグに置き換える
+git clone --branch vX.Y.Z https://github.com/YanTKYS/design-skills.git
 ```
 
 ## このリポジトリと design-lab の役割

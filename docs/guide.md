@@ -112,12 +112,13 @@ README に載せた2つ（糸の交点・標示盤）のほかの例です。ど
 
 ## 版（バージョン）
 
-- 配布版は、リポジトリ全体で1つの版番号とタグ（例：`v0.3.1`）で示します。各 `SKILL.md` の `metadata.version`（例：`"0.3.1"`）は、そのタグの版と同じです。フォルダーだけをコピーした後も、コピー先の `SKILL.md` で、どの版から取ったかが分かります。
+- 配布版は、リポジトリ全体で1つの版番号とタグ（例：`v0.3.2`）で示します。各 `SKILL.md` の `metadata.version`（例：`"0.3.2"`）は、そのタグの版と同じです。フォルダーだけをコピーした後も、コピー先の `SKILL.md` で、どの版から取ったかが分かります。
 - 配布タグ以外からコピーする場合は、元のコミットも控えてください。
-- 決まった版を取るときは、[Releases](https://github.com/YanTKYS/design-skills/releases) から入手するか、タグを指定して clone します（`v0.3.1` は使う版に読み替え）。
+- 決まった版を取るときは、[Releases](https://github.com/YanTKYS/design-skills/releases) から入手するか、タグを指定して clone します。
 
 ```bash
-git clone --branch v0.3.1 https://github.com/YanTKYS/design-skills.git
+# vX.Y.Z は、Releases にある使う版のタグに置き換える
+git clone --branch vX.Y.Z https://github.com/YanTKYS/design-skills.git
 ```
 
 - 版番号は、取った配布版の目安です。コピー先で変えた内容が配布版と同じであることや、新しい版が出たことの通知までは保証しません。

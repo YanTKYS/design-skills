@@ -5,7 +5,7 @@ license: MIT
 compatibility: Plain HTML/CSS (optionally JS). Works offline; no CDN, web font or external API is required.
 metadata:
   source: "YanTKYS/design-lab okinawa-thread (9th comparison design)"
-  version: "0.3.1"
+  version: "0.3.2"
 ---
 
 # 糸の交点 UI を適用する
